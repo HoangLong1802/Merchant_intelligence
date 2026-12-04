@@ -1,0 +1,65 @@
+{
+  "name": "merchant-crm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.12.0 || ^26.0.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3000",
+    "start:render": "next start --hostname 0.0.0.0",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:check": "node scripts/database.ts",
+    "db:init": "node scripts/database.ts --init",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "db:network": "node scripts/atlas-network.ts",
+    "db:backfill-geography": "node scripts/backfill-geography.ts",
+    "db:backfill-scoring": "node scripts/backfill-scoring.ts"
+  },
+  "dependencies": {
+    "@next/env": "^16.0.0",
+    "@radix-ui/react-slot": "^1.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "exceljs": "^4.4.0",
+    "js-tiktoken": "^1.0.21",
+    "lucide-react": "^0.468.0",
+    "mongoose": "^9.0.0",
+    "next": "^16.0.0",
+    "next-themes": "^0.4.6",
+    "openai": "^7.69.0",
+    "papaparse": "^5.7.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "server-only": "0.0.1",
+    "tailwind-merge": "^3.0.0",
+    "yauzl": "^3.4.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/yauzl": "^3.4.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.0.0",
+    "playwright-core": "^1.65.2",
+    "prettier": "^3.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: merchant-data-intelligence-demo
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:render
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: merchant_crm_demo
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DEMO_USERNAME
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: AI_PROVIDER
+        value: groq
+      - key: AI_ENABLED
+        value: "true"
+      - key: AI_AUTO_ANALYSIS
+        value: "false"

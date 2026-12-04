@@ -1,0 +1,13 @@
+node_modules/
+local-data/
+*.xlsx
+*.xls
+*.csv
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+*.log
