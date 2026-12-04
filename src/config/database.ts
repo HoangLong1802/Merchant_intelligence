@@ -1,13 +1,12 @@
 ﻿export const atlasHost = "crm.1mbnqn1.mongodb.net";
 export const pilotDatabase = "merchant_crm_pilot";
-export const demoDatabase = "merchant_crm_demo";
 export const pilotWorkspace = "axio-local-pilot";
 
 export function databaseConfig() {
   const raw = process.env.MONGODB_URI?.trim();
   const name = process.env.MONGODB_DATABASE?.trim() || pilotDatabase;
   if (!raw) throw new Error("Thiếu MONGODB_URI trong .env.local.");
-  if (name !== pilotDatabase && name !== demoDatabase)
+  if (name !== pilotDatabase)
     throw new Error("MONGODB_DATABASE không nằm trong danh sách cho phép.");
   let url: URL;
   try {

@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import {
   atlasHost,
   databaseConfig,
-  demoDatabase,
   pilotDatabase,
 } from "../src/config/database.ts";
 
@@ -25,12 +24,14 @@ test("Atlas chi cho phep database pilot va TLS xac thuc", () => {
       assert.throws(databaseConfig);
     }
 
-    process.env.MONGODB_DATABASE = demoDatabase;
-    process.env.MONGODB_URI = uri + demoDatabase;
-    assert.equal(databaseConfig().name, demoDatabase);
-
-    process.env.MONGODB_DATABASE = "merchant_crm_production";
-    assert.throws(databaseConfig);
+    for (const invalidDatabase of [
+      "merchant_crm_demo",
+      "merchant_crm_production",
+    ]) {
+      process.env.MONGODB_DATABASE = invalidDatabase;
+      process.env.MONGODB_URI = uri + invalidDatabase;
+      assert.throws(databaseConfig);
+    }
   } finally {
     if (previousUri === undefined) delete process.env.MONGODB_URI;
     else process.env.MONGODB_URI = previousUri;
